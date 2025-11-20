@@ -4,8 +4,8 @@ const authenticate = require('../middleware/authenticate');
 const authorize = require('../middleware/authorize');
 const router = express.Router();
 
-router.get("/device-assignments",authenticate, authorize(['admin', 'staff', 'user']),  DeviceAssignmentController.getAll);
-router.get("/device-assignments/:id",authenticate, authorize(['admin', 'staff', 'user']),  DeviceAssignmentController.getById);
+router.get("/device-assignments",authenticate, authorize(['admin', 'manager', 'user','managementboard']),  DeviceAssignmentController.getAll);
+router.get("/device-assignments/:id",authenticate, authorize(['admin', 'manager', 'user','managementboard']),  DeviceAssignmentController.getById);
 router.post("/device-assignments",authenticate ,authorize('admin'), DeviceAssignmentController.create);
 router.put("/device-assignments/return/:id",authenticate ,authorize('admin'), DeviceAssignmentController.ReturnDevice);
 router.delete("/device-assignments/:id",authenticate ,authorize('admin'), DeviceAssignmentController.delete);

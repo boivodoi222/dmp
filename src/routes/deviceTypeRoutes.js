@@ -5,9 +5,9 @@ const authorize = require('../middleware/authorize');
 const router = express.Router();
 
 
-router.get('/device-types/stats',authenticate, authorize(['admin', 'staff', 'user']),  DeviceTypeController.getDeviceCountByType);
-router.get("/device-types/:id",authenticate, authorize(['admin', 'staff', 'user']),  DeviceTypeController.getById);
-router.get("/device-types",authenticate, authorize(['admin', 'staff', 'user']),  DeviceTypeController.getAll);
+router.get('/device-types/stats',authenticate, authorize(['admin', 'manager', 'user','managementboard']),  DeviceTypeController.getDeviceCountByType);
+router.get("/device-types/:id",authenticate, authorize(['admin', 'manager', 'user','managementboard']),  DeviceTypeController.getById);
+router.get("/device-types",authenticate, authorize(['admin', 'manager', 'user','managementboard']),  DeviceTypeController.getAll);
 
 router.post("/device-types",authenticate ,authorize('admin'), DeviceTypeController.create);
 router.put("/device-types/:id",authenticate ,authorize('admin'), DeviceTypeController.update);

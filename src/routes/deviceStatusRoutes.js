@@ -4,9 +4,9 @@ const authenticate = require('../middleware/authenticate');
 const authorize = require('../middleware/authorize');
 const router = express.Router();
 
-router.get("/device-statuses/latest/:deviceId", authenticate, authorize(['admin', 'staff', 'user']), DeviceStatusController.getLatestByDeviceId);
-router.get("/device-statuses/history", authenticate, authorize(['admin', 'staff', 'user']), DeviceStatusController.getAllStatusHistory);
-router.get("/device-statuses", authenticate, authorize(['admin', 'staff', 'user']), DeviceStatusController.getAllStatuses);
+router.get("/device-statuses/latest/:deviceId", authenticate, authorize(['admin', 'manager', 'user','managementboard']), DeviceStatusController.getLatestByDeviceId);
+router.get("/device-statuses/history", authenticate, authorize(['admin', 'manager', 'user','managementboard']), DeviceStatusController.getAllStatusHistory);
+router.get("/device-statuses", authenticate, authorize(['admin', 'manager', 'user','managementboard']), DeviceStatusController.getAllStatuses);
 router.post("/device-statuses/history", authenticate, authorize('admin'), DeviceStatusController.createStatusHistory);
 router.post("/device-statuses", authenticate, authorize('admin'), DeviceStatusController.createStatus);
 router.delete("/device-statuses/:id", authenticate, authorize('admin'), DeviceStatusController.deleteStatus);

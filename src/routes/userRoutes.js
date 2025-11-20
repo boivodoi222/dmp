@@ -8,8 +8,8 @@ const authorize = require('../middleware/authorize');
 router.post('/auth/register', UserController.register);
 router.post('/auth/login', UserController.login);
 
-router.get("/users",authenticate, authorize(['admin', 'staff', 'user']),  UserController.getAll);
-router.get("/users/:id",authenticate, authorize(['admin', 'staff', 'user']),  UserController.getById);
+router.get("/users",authenticate, authorize(['admin', 'manager']),  UserController.getAll);
+router.get("/users/:id",authenticate, authorize(['admin', 'manager']),  UserController.getById);
 router.post("/users",authenticate ,authorize('admin'), UserController.create);
 router.put("/users/:id",authenticate ,authorize('admin'), UserController.update);
 router.delete("/users/:id", authenticate, authorize('admin'), UserController.delete);
